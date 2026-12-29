@@ -14,12 +14,19 @@ from typing import Any, Iterable
 
 CATALOG_FILE = Path(__file__).with_name("default_catalog.json")
 NAPCAT_CACHE_FILE = "napcat_catalog.json"
-FACE_KINDS = {0: "normal", 1: "super", 2: "random_super", 3: "chain_super"}
+FACE_KINDS = {
+    0: "normal",
+    1: "super",
+    2: "random_super",
+    3: "chain_super",
+    5: "interactive",
+}
 FACE_KIND_ALIASES = {
     "normal": "普通 基础 normal",
     "super": "超级 动画 super",
     "random_super": "随机 随机超级 random random_super",
     "chain_super": "接龙 连击 接龙超级 chain chain_super",
+    "interactive": "互动 交互 内测 interactive",
 }
 CHAIN_ROLE_ALIASES = {
     "start": "起点 开始 start",
@@ -45,6 +52,12 @@ CHAIN_GROUPS = {
     "500": ("autumn_2026", "start"),
     "501": ("autumn_2026", "middle"),
     "502": ("autumn_2026", "end"),
+    "512": ("honor_2026", "start"),
+    "513": ("honor_2026", "middle"),
+    "514": ("honor_2026", "end"),
+    "532": ("heroes_2026", "start"),
+    "533": ("heroes_2026", "middle"),
+    "534": ("heroes_2026", "end"),
 }
 
 
@@ -180,6 +193,11 @@ def normalize_napcat_payload(
         if sticker_type not in FACE_KINDS:
             sticker_type = 0
         group, role = CHAIN_GROUPS.get(face_id, ("", ""))
+        sticker_id = str(item.get("AniStickerId") or "")
+        pack_id = item.get("AniStickerPackId")
+        # QQ uses pack 0 for real stickers as well as 0/0 for missing resources.
+        if pack_id == 0 and sticker_id not in {"", "0"}:
+            pack_id = "0"
         records.append(
             {
                 "protocol": "onebot_v11",
@@ -189,18 +207,32 @@ def normalize_napcat_payload(
                 "canonical_name": name,
                 "literal_description": name,
                 "face_kind": FACE_KINDS[sticker_type],
-                "face_type": 3 if sticker_type else (2 if int(face_id) >= 222 else 1),
+                # Interactive resources need native Poke messages for animation.
+                # Normal faces show only a small icon; animated stickers fail.
+                "face_type": (
+                    5
+                    if sticker_type == 5
+                    else 3
+                    if sticker_type in {1, 2, 3}
+                    else 2
+                    if int(face_id) >= 222
+                    else 1
+                ),
                 "sticker_type": sticker_type,
-                "pack_id": str(item.get("AniStickerPackId") or ""),
+                "pack_id": str(pack_id or ""),
                 "pack_name": str(item.get("AniStickerPackName") or ""),
-                "sticker_id": str(item.get("AniStickerId") or ""),
+                "sticker_id": sticker_id,
                 "em_code": str(item.get("EMCode") or ""),
                 "hidden": str(item.get("QHide") or "0") == "1",
-                "standalone_preferred": sticker_type in {1, 2, 3},
+                "standalone_preferred": sticker_type in {1, 2, 3, 5},
                 "chain_group": group,
                 "chain_role": role,
                 "sendable": True,
-                "send_payload": {"type": "face", "data": {"id": face_id}},
+                "send_payload": {
+                    "type": "face",
+                    "data": {"id": face_id},
+                    **({"native_required": True} if sticker_type == 5 else {}),
+                },
                 "source": "napcat_local",
                 "source_revision": source_revision,
                 "confidence": 0.98,
@@ -289,6 +321,8 @@ class FaceCatalog:
     def _preserve_semantics(
         existing: FaceRecord, replacement: FaceRecord
     ) -> FaceRecord:
+        if existing.send_payload.get("native_required"):
+            replacement.send_payload["native_required"] = True
         for field_name in (
             "aliases",
             "social_meanings",
@@ -429,6 +463,7 @@ class FaceCatalog:
             "super": counts["super"],
             "random_super": counts["random_super"],
             "chain_super": counts["chain_super"],
+            "interactive": counts["interactive"],
             "market_face": sum(
                 record.family == "market_face" for record in self.records.values()
             ),

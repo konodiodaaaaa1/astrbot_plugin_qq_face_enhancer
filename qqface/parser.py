@@ -15,6 +15,7 @@ KIND_LABELS = {
     "super": "QQ超级表情",
     "random_super": "QQ随机超级表情",
     "chain_super": "QQ接龙超级表情",
+    "interactive": "QQ交互表情",
 }
 CHAIN_LABELS = {"start": "接龙起点", "middle": "接龙中段", "end": "接龙收尾"}
 
