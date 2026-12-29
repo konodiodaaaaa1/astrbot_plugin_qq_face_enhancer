@@ -49,7 +49,12 @@ def test_new_faces_match_live_qq_metadata_and_send(tmp_path, monkeypatch, live):
     assert record.canonical_name == live["describe"].removeprefix("/")
     assert record.hidden is live["isHide"]
     assert record.sticker_type == live["emojiType"]
-    assert record.pack_id == str(live["aniStickerPackId"] or "")
+    expected_pack = (
+        str(live["aniStickerPackId"])
+        if live["aniStickerPackId"] or live["aniStickerId"]
+        else ""
+    )
+    assert record.pack_id == expected_pack
     assert record.sticker_id == str(live["aniStickerId"] or "")
     assert catalog.search(record.id, limit=1)[0].id == record.id
     calls = []
@@ -77,8 +82,30 @@ def test_new_faces_match_live_qq_metadata_and_send(tmp_path, monkeypatch, live):
     assert calls[0]["face"]["face_type"] == (
         5 if live["emojiType"] == 5 else 3 if live["emojiType"] in {1, 2, 3} else 2
     )
-    assert calls[0]["face"]["pack_id"] == str(live["aniStickerPackId"] or "")
+    assert calls[0]["face"]["pack_id"] == expected_pack
     assert calls[0]["face"]["sticker_id"] == str(live["aniStickerId"] or "")
+
+
+def test_new_year_faces_keep_pack_zero_after_napcat_sync(tmp_path):
+    row = {
+        "QSid": "538",
+        "QDes": "/转圈圈",
+        "QHide": "1",
+        "AniStickerType": 0,
+        "AniStickerPackId": 0,
+        "AniStickerId": 109,
+    }
+    cache = FaceCatalog(tmp_path).napcat_cache_path
+    cache.write_text(
+        json.dumps(normalize_napcat_payload({"sysface": [row]})), encoding="utf-8"
+    )
+    catalog = FaceCatalog(tmp_path)
+    faces = catalog.search("跨年系列", kind="normal", hidden="hidden", limit=10)
+    assert {f.id for f in faces} == {str(i) for i in range(538, 545)}
+    for face in faces:
+        assert face.pack_id == "0"
+        assert face.send_payload["native_required"]
+        assert catalog.search(face.canonical_name, limit=1)[0].id == face.id
 
 
 def test_515_is_searchable_as_a_hidden_super_face(tmp_path):
@@ -89,7 +116,7 @@ def test_515_is_searchable_as_a_hidden_super_face(tmp_path):
     assert record.sendable
 
 
-@pytest.mark.parametrize("face_id", ["515", "433", "449", "484"])
+@pytest.mark.parametrize("face_id", ["515", "433", "449", "484", "538"])
 @pytest.mark.parametrize("configured", [False, True])
 def test_new_faces_do_not_fall_back_when_native_is_unavailable(
     tmp_path, monkeypatch, face_id, configured

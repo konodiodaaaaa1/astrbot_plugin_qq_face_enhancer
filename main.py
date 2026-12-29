@@ -23,7 +23,7 @@ from .qqface.parser import annotate_event
 from .qqface.sender import send_face
 
 PLUGIN_NAME = "astrbot_plugin_qq_face_enhancer"
-PLUGIN_VERSION = "1.4.8"
+PLUGIN_VERSION = "1.4.9"
 VALID_KINDS = set(FACE_KINDS.values())
 VALID_VISIBILITY = {"any", "hidden", "visible"}
 VALID_CHAIN_ROLES = {"", "start", "middle", "end"}
@@ -220,13 +220,13 @@ class QQFaceEnhancer(Star):
             kind(string): 可选能力类型：normal、super、random_super、chain_super、interactive。
             hidden(string): 可见性筛选：any、hidden、visible。
             chain_role(string): 可选接龙角色：start、middle、end。
-            limit(number): 返回候选数量，最大 5 条。
+            limit(number): 返回候选数量，默认 5 条，最多 10 条。查完整的跨年系列可传 7。
         """
         _ = event
         if not bool(self.config.get("enable_tools", True)):
             return "QQ 表情工具当前已关闭。"
         try:
-            safe_limit = max(1, min(int(limit or 5), 5))
+            safe_limit = max(1, min(int(limit or 5), 10))
         except (TypeError, ValueError):
             safe_limit = 5
         safe_kind = str(kind or "").strip().lower()

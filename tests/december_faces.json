@@ -94,5 +94,61 @@
     "aniStickerPackId": 4,
     "aniStickerId": 100,
     "isHide": true
+  },
+  {
+    "emojiId": "538",
+    "describe": "/转圈圈",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 109,
+    "isHide": true
+  },
+  {
+    "emojiId": "539",
+    "describe": "/起来嗨",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 110,
+    "isHide": true
+  },
+  {
+    "emojiId": "540",
+    "describe": "/看烟花",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 111,
+    "isHide": true
+  },
+  {
+    "emojiId": "541",
+    "describe": "/期待跨年",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 112,
+    "isHide": true
+  },
+  {
+    "emojiId": "542",
+    "describe": "/发发发",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 113,
+    "isHide": true
+  },
+  {
+    "emojiId": "543",
+    "describe": "/元旦快乐",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 114,
+    "isHide": true
+  },
+  {
+    "emojiId": "544",
+    "describe": "/好运加持",
+    "emojiType": 0,
+    "aniStickerPackId": 0,
+    "aniStickerId": 115,
+    "isHide": true
   }
 ]

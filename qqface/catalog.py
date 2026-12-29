@@ -193,6 +193,11 @@ def normalize_napcat_payload(
         if sticker_type not in FACE_KINDS:
             sticker_type = 0
         group, role = CHAIN_GROUPS.get(face_id, ("", ""))
+        sticker_id = str(item.get("AniStickerId") or "")
+        pack_id = item.get("AniStickerPackId")
+        # QQ uses pack 0 for real stickers as well as 0/0 for missing resources.
+        if pack_id == 0 and sticker_id not in {"", "0"}:
+            pack_id = "0"
         records.append(
             {
                 "protocol": "onebot_v11",
@@ -214,9 +219,9 @@ def normalize_napcat_payload(
                     else 1
                 ),
                 "sticker_type": sticker_type,
-                "pack_id": str(item.get("AniStickerPackId") or ""),
+                "pack_id": str(pack_id or ""),
                 "pack_name": str(item.get("AniStickerPackName") or ""),
-                "sticker_id": str(item.get("AniStickerId") or ""),
+                "sticker_id": sticker_id,
                 "em_code": str(item.get("EMCode") or ""),
                 "hidden": str(item.get("QHide") or "0") == "1",
                 "standalone_preferred": sticker_type in {1, 2, 3, 5},
@@ -316,6 +321,8 @@ class FaceCatalog:
     def _preserve_semantics(
         existing: FaceRecord, replacement: FaceRecord
     ) -> FaceRecord:
+        if existing.send_payload.get("native_required"):
+            replacement.send_payload["native_required"] = True
         for field_name in (
             "aliases",
             "social_meanings",

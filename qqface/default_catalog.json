@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "catalog_version": "2026-12-11-qqnt-full-lookup",
+  "catalog_version": "2026-12-30-qqnt-full-lookup",
   "source": "QQNT panel and per-ID definitions",
-  "source_revision": "qqnt-full-2026-12-11",
+  "source_revision": "qqnt-full-2026-12-30",
   "source_path": "KernelBaseEmojiService.fetchFullSysEmojis + downloadBaseEmojiById",
   "license": "licenses/NAPCAT-LICENSE.txt",
   "faces": [
@@ -14171,6 +14171,286 @@
       "source_revision": "qqnt-panel-id-2026-12-11",
       "confidence": 0.98,
       "updated_at": "2026-12-11"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "538",
+      "canonical_name": "转圈圈",
+      "literal_description": "转圈圈",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "开心转圈"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "109",
+      "em_code": "10538",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "538"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "539",
+      "canonical_name": "起来嗨",
+      "literal_description": "起来嗨",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "一起嗨"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "110",
+      "em_code": "10539",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "539"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "540",
+      "canonical_name": "看烟花",
+      "literal_description": "看烟花",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "放烟花"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "111",
+      "em_code": "10540",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "540"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "541",
+      "canonical_name": "期待跨年",
+      "literal_description": "期待跨年",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "跨年倒计时"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "112",
+      "em_code": "10541",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "541"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "542",
+      "canonical_name": "发发发",
+      "literal_description": "发发发",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "恭喜发财"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "113",
+      "em_code": "10542",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "542"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "543",
+      "canonical_name": "元旦快乐",
+      "literal_description": "元旦快乐",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "新年快乐"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "114",
+      "em_code": "10543",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "543"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
+    },
+    {
+      "protocol": "onebot_v11",
+      "adapter": "aiocqhttp",
+      "family": "system_face",
+      "id": "544",
+      "canonical_name": "好运加持",
+      "literal_description": "好运加持",
+      "aliases": [
+        "跨年系列",
+        "元旦系列",
+        "新年好运"
+      ],
+      "social_meanings": [],
+      "tone": [],
+      "usage_contexts": [],
+      "avoid_contexts": [],
+      "face_kind": "normal",
+      "face_type": 2,
+      "sticker_type": 0,
+      "pack_id": "0",
+      "pack_name": "",
+      "sticker_id": "115",
+      "em_code": "10544",
+      "hidden": true,
+      "standalone_preferred": false,
+      "chain_group": "",
+      "chain_role": "",
+      "sendable": true,
+      "send_payload": {
+        "type": "face",
+        "data": {
+          "id": "544"
+        },
+        "native_required": true
+      },
+      "source": "qqnt_id_lookup",
+      "source_revision": "qqnt-id-lookup-2026-12-30",
+      "confidence": 0.98,
+      "updated_at": "2026-12-30"
     }
   ]
 }
