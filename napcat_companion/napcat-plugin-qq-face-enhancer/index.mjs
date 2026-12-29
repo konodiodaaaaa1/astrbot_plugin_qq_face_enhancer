@@ -303,6 +303,24 @@ function makeFaceElement(body) {
   const faceId = positiveId(face.face_id ?? face.id, "face_id");
   const stickerType = Number(face.sticker_type ?? face.stickerType ?? 0) || 0;
   const faceType = Number(face.face_type ?? face.faceType ?? (stickerType ? FACE_ANIMATED : FACE_NORMAL));
+  if (faceType === 5) {
+    // Catalog resource IDs differ from native Poke types. The received,
+    // visually verified FangDaZhao sample uses faceIndex=6 and pokeType=6.
+    const pokeType = {443:1, 444:5, 445:2, 446:4, 447:3, 448:6}[faceId];
+    if (!pokeType || stickerType !== 5) throw new Error("unsupported interactive Poke face");
+    return {
+      elementType: ELEMENT_FACE,
+      elementId: "",
+      faceElement: {
+        faceIndex: pokeType, faceText: "", faceType: 5,
+        packId: null, stickerId: null, sourceType: null, stickerType: null,
+        resultId: null, surpriseId: null, randomType: null, imageType: null,
+        pokeType, spokeSummary: "", doubleHit: 0, vaspokeId: 0,
+        vaspokeName: "", vaspokeMinver: "", pokeStrength: 0, msgType: 0,
+        faceBubbleCount: 0, oldVersionStr: "", pokeFlag: 0, chainCount: null
+      }
+    };
+  }
   if (![1, FACE_NORMAL, FACE_ANIMATED, 4].includes(faceType)) throw new Error("face_type is invalid");
   const element = {
     elementType: ELEMENT_FACE,
@@ -346,6 +364,7 @@ export async function plugin_init(ctx) {
       data: {
         ready: Boolean(ctx.core?.apis?.MsgApi),
         native_send: true,
+        interactive_poke: true,
         special_effects: [SPECIAL_RAINBOW_DRAGON, SPECIAL_SCHOOL_OPENING]
       }
     });

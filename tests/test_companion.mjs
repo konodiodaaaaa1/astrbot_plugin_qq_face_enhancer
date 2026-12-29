@@ -5,8 +5,51 @@ import {
   buildRainbowDragonPacket,
   buildSchoolOpeningPacket,
   decodeProtoFields,
-  parseSendMessageResponse
+  parseSendMessageResponse,
+  plugin_init,
+  plugin_set_config
 } from "../napcat_companion/napcat-plugin-qq-face-enhancer/index.mjs";
+
+test("interactive catalog IDs produce native Poke animation elements", async () => {
+  const routes = new Map();
+  const calls = [];
+  const ctx = {
+    configPath: "",
+    logger: { info() {}, warn() {}, error() {} },
+    router: {
+      getNoAuth(name, fn) { routes.set(name, fn); },
+      postNoAuth(name, fn) { routes.set(name, fn); }
+    },
+    core: { apis: {
+      UserApi: { async getUidByUinV2() { return "test-uid"; } },
+      MsgApi: { async sendMsg(peer, elements) { calls.push({peer, elements}); return {msgId:"test-id"}; } }
+    } }
+  };
+  await plugin_set_config({}, {token:"test-token"});
+  await plugin_init(ctx);
+  const mapping = [[443,1], [444,5], [445,2], [446,4], [447,3], [448,6]];
+  for (const [faceId, pokeType] of mapping) {
+    let response;
+    let status = 200;
+    const res = { status(value) { status = value; return this; }, json(value) { response = value; } };
+    await routes.get("/send")({headers:{"x-qqface-token":"test-token"}, body:{
+      peer:{type:"private",id:"2452585759"}, face:{face_id:String(faceId),face_type:5,sticker_type:5}
+    }}, res);
+    assert.equal(status, 200);
+    assert.equal(response.code, 0);
+    const element = calls.at(-1).elements[0];
+    assert.equal(element.elementType, 6);
+    assert.equal(element.faceElement.faceType, 5);
+    assert.equal(element.faceElement.pokeType, pokeType);
+    assert.equal(element.faceElement.faceIndex, pokeType);
+    assert.equal(element.faceElement.stickerType ?? null, null);
+  }
+  const sample = calls.at(-1).elements[0].faceElement;
+  assert.equal(sample.faceIndex, 6);
+  assert.equal(sample.pokeType, 6);
+  assert.equal(sample.doubleHit, 0);
+  assert.equal(sample.pokeStrength, 0);
+});
 
 function bytesField(fields, tag, index = 0) {
   return fields.filter((field) => field.tag === tag && field.wireType === 2)[index]?.value;

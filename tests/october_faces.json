@@ -1,0 +1,346 @@
+[
+  {
+    "emojiId": "433",
+    "describe": "/大鸽",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 1
+  },
+  {
+    "emojiId": "434",
+    "describe": "/鸽来了",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 4
+  },
+  {
+    "emojiId": "435",
+    "describe": "/关我鸟事",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 9
+  },
+  {
+    "emojiId": "436",
+    "describe": "/跟鸽走",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 7
+  },
+  {
+    "emojiId": "437",
+    "describe": "/鸽鸽生气",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 6
+  },
+  {
+    "emojiId": "438",
+    "describe": "/可靠",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 8
+  },
+  {
+    "emojiId": "439",
+    "describe": "/鸽瞅瞅",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 3
+  },
+  {
+    "emojiId": "440",
+    "describe": "/鸽喜欢",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 5
+  },
+  {
+    "emojiId": "449",
+    "describe": "/+1",
+    "emojiType": 0,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "450",
+    "describe": "/撇嘴",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 61
+  },
+  {
+    "emojiId": "451",
+    "describe": "/色",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 62
+  },
+  {
+    "emojiId": "452",
+    "describe": "/微笑",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 60
+  },
+  {
+    "emojiId": "453",
+    "describe": "/发呆",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 63
+  },
+  {
+    "emojiId": "454",
+    "describe": "/得意",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 64
+  },
+  {
+    "emojiId": "455",
+    "describe": "/害羞",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 65
+  },
+  {
+    "emojiId": "456",
+    "describe": "/闭嘴",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 66
+  },
+  {
+    "emojiId": "457",
+    "describe": "/睡",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 67
+  },
+  {
+    "emojiId": "458",
+    "describe": "/我吗",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 68
+  },
+  {
+    "emojiId": "459",
+    "describe": "/优雅",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 69
+  },
+  {
+    "emojiId": "460",
+    "describe": "/硬撑",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 70
+  },
+  {
+    "emojiId": "461",
+    "describe": "/宕机",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 71
+  },
+  {
+    "emojiId": "462",
+    "describe": "/无语",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 1,
+    "aniStickerId": 72
+  },
+  {
+    "emojiId": "463",
+    "describe": "/新年快乐",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 11
+  },
+  {
+    "emojiId": "464",
+    "describe": "/马上到",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 12
+  },
+  {
+    "emojiId": "465",
+    "describe": "/拆红包",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 13
+  },
+  {
+    "emojiId": "466",
+    "describe": "/羞羞哒",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 14
+  },
+  {
+    "emojiId": "467",
+    "describe": "/摇花手",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 15
+  },
+  {
+    "emojiId": "468",
+    "describe": "/失眠",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 16
+  },
+  {
+    "emojiId": "469",
+    "describe": "/坚毅",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 17
+  },
+  {
+    "emojiId": "470",
+    "describe": "/马到成功",
+    "emojiType": 0,
+    "isHide": false,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "472",
+    "describe": "/心动",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 74
+  },
+  {
+    "emojiId": "474",
+    "describe": "/给你一拳",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 76
+  },
+  {
+    "emojiId": "475",
+    "describe": "/干饭",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 77
+  },
+  {
+    "emojiId": "476",
+    "describe": "/不是吧",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 78
+  },
+  {
+    "emojiId": "477",
+    "describe": "/你懂的",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 79
+  },
+  {
+    "emojiId": "478",
+    "describe": "/对的对的",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 80
+  },
+  {
+    "emojiId": "479",
+    "describe": "/不对不对",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 81
+  },
+  {
+    "emojiId": "480",
+    "describe": "/散味儿",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 82
+  },
+  {
+    "emojiId": "481",
+    "describe": "/学习",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 83
+  },
+  {
+    "emojiId": "482",
+    "describe": "/热化了",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 84
+  },
+  {
+    "emojiId": "483",
+    "describe": "/略",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 85
+  },
+  {
+    "emojiId": "484",
+    "describe": "/比爱心",
+    "emojiType": 1,
+    "isHide": false,
+    "aniStickerPackId": 4,
+    "aniStickerId": 86
+  },
+  {
+    "emojiId": "515",
+    "describe": "/王者再战",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 1,
+    "aniStickerId": 117
+  }
+]

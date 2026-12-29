@@ -1,0 +1,186 @@
+[
+  {
+    "emojiId": "418",
+    "describe": "/填罐罐",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 1,
+    "aniStickerId": 46
+  },
+  {
+    "emojiId": "441",
+    "describe": "/相信鸽",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 10
+  },
+  {
+    "emojiId": "442",
+    "describe": "/鸽王",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 7,
+    "aniStickerId": 2
+  },
+  {
+    "emojiId": "443",
+    "describe": "/戳一下",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "444",
+    "describe": "/超级6",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "445",
+    "describe": "/比个心",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "446",
+    "describe": "/超级心碎",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "447",
+    "describe": "/太赞了",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "448",
+    "describe": "/放大招",
+    "emojiType": 5,
+    "isHide": true,
+    "aniStickerPackId": 0,
+    "aniStickerId": 0
+  },
+  {
+    "emojiId": "471",
+    "describe": "/深情",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 73
+  },
+  {
+    "emojiId": "473",
+    "describe": "/爱意",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 75
+  },
+  {
+    "emojiId": "504",
+    "describe": "/同你玩",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 106
+  },
+  {
+    "emojiId": "505",
+    "describe": "/送花花",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 107
+  },
+  {
+    "emojiId": "506",
+    "describe": "/捡到宝了",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 108
+  },
+  {
+    "emojiId": "507",
+    "describe": "/被发现了",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 109
+  },
+  {
+    "emojiId": "508",
+    "describe": "/马可波罗",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 110
+  },
+  {
+    "emojiId": "509",
+    "describe": "/李白",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 111
+  },
+  {
+    "emojiId": "510",
+    "describe": "/妲己",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 112
+  },
+  {
+    "emojiId": "511",
+    "describe": "/朵莉亚",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 113
+  },
+  {
+    "emojiId": "512",
+    "describe": "/王者召唤",
+    "emojiType": 3,
+    "isHide": true,
+    "aniStickerPackId": 1,
+    "aniStickerId": 114
+  },
+  {
+    "emojiId": "513",
+    "describe": "/王者开大",
+    "emojiType": 3,
+    "isHide": true,
+    "aniStickerPackId": 1,
+    "aniStickerId": 115
+  },
+  {
+    "emojiId": "514",
+    "describe": "/王者连招",
+    "emojiType": 3,
+    "isHide": true,
+    "aniStickerPackId": 1,
+    "aniStickerId": 116
+  },
+  {
+    "emojiId": "524",
+    "describe": "/朵莉亚",
+    "emojiType": 1,
+    "isHide": true,
+    "aniStickerPackId": 4,
+    "aniStickerId": 126
+  }
+]

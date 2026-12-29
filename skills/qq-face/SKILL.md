@@ -13,12 +13,13 @@ description: 理解、检索并安全发送 OneBot QQ 官方表情
 [QQ接龙超级表情:火车|face_id=419|单独发送|接龙起点]
 ```
 
-目录包含四种系统表情能力：
+目录包含五种系统表情能力：
 
 - `normal`：普通表情；
 - `super`：动画超级表情；
 - `random_super`：结果由 QQ 服务端产生的随机超级表情；
-- `chain_super`：具有 `start`、`middle`、`end` 角色的接龙超级表情。
+- `chain_super`：具有 `start`、`middle`、`end` 角色的接龙超级表情；
+- `interactive`：带有交互资源的表情，包含官方测试资源；接收端交互效果取决于 QQ 客户端支持。
 
 `hidden=true` 只表示该表情在 QQ 客户端入口中隐藏，不表示无法发送。隐藏表情仍必须以动态查询返回的 `sendable` 为准。不要在提示词中维护完整隐藏 ID 表；NapCat 更新后目录可能变化。
 
@@ -40,6 +41,7 @@ description: 理解、检索并安全发送 OneBot QQ 官方表情
 - 传精确 `face_id`：查询该表情的 `hidden`、`face_type`、`sticker_type`、资源包、接龙角色及允许的发送参数；
 - 查询“隐藏但可发送”的候选：调用 `search_qq_face`，使用 `hidden=hidden`，并检查 `sendable=true`；
 - 查询接龙续接：使用 `kind=chain_super` 和 `chain_role=middle|end`，然后使用 `chain_action=continue`。
+- 查询交互表情：使用 `kind=interactive`，仍将目录返回的 443–448 传给 `send_qq_face`。配套插件自动转换为原生 Poke 动画消息；无需手动替换目录 ID。
 
 特殊表情示例（仅用于理解分类，不是完整目录）：
 

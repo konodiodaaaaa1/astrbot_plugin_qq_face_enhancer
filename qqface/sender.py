@@ -311,12 +311,14 @@ async def send_face(
                 return f"发送失败：近期会话中没有可续接的 {record.chain_group} 接龙。"
 
     native_required = bool(
-        wire_record.face_kind in {"super", "random_super", "chain_super"}
+        wire_record.face_kind in {"super", "random_super", "chain_super", "interactive"}
         or int(wire_record.id) > 432
     )
-    strict_native = record.id in STRICT_NATIVE_FACE_IDS
+    strict_native = record.id in STRICT_NATIVE_FACE_IDS or bool(
+        record.send_payload.get("native_required")
+    )
     if strict_native and not _native_endpoint(config):
-        return "发送失败：开学季表情必须通过 NapCat 原生接口发送。"
+        return "发送失败：该表情必须通过 NapCat 原生接口发送。"
     if native_required and _native_endpoint(config):
         used, error = await _send_native_face(
             event,
@@ -375,6 +377,7 @@ async def send_face(
         "super": "超级表情",
         "random_super": "随机超级表情",
         "chain_super": "接龙超级表情",
+        "interactive": "交互表情",
     }.get(record.face_kind, "表情")
     details = [f"face_id={record.id}", effective_mode]
     if clean_result_id:

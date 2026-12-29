@@ -23,7 +23,7 @@ from .qqface.parser import annotate_event
 from .qqface.sender import send_face
 
 PLUGIN_NAME = "astrbot_plugin_qq_face_enhancer"
-PLUGIN_VERSION = "1.4.0"
+PLUGIN_VERSION = "1.4.8"
 VALID_KINDS = set(FACE_KINDS.values())
 VALID_VISIBILITY = {"any", "hidden", "visible"}
 VALID_CHAIN_ROLES = {"", "start", "middle", "end"}
@@ -217,7 +217,7 @@ class QQFaceEnhancer(Star):
             query(string): 要表达的意图、表情名称或社交语境。
             tone(string): 可选语气，例如友好、调侃、吐槽、安慰。
             family(string): 表情类别，发送时使用 system_face。
-            kind(string): 可选能力类型：normal、super、random_super、chain_super。
+            kind(string): 可选能力类型：normal、super、random_super、chain_super、interactive。
             hidden(string): 可见性筛选：any、hidden、visible。
             chain_role(string): 可选接龙角色：start、middle、end。
             limit(number): 返回候选数量，最大 5 条。
@@ -233,7 +233,7 @@ class QQFaceEnhancer(Star):
         safe_hidden = str(hidden or "any").strip().lower()
         safe_chain_role = str(chain_role or "").strip().lower()
         if safe_kind and safe_kind not in VALID_KINDS:
-            return "kind 无效；可用值：normal、super、random_super、chain_super。"
+            return "kind 无效；可用值：normal、super、random_super、chain_super、interactive。"
         if safe_hidden not in VALID_VISIBILITY:
             return "hidden 无效；可用值：any、hidden、visible。"
         if safe_chain_role not in VALID_CHAIN_ROLES:
@@ -356,7 +356,7 @@ class QQFaceEnhancer(Star):
             yield event.plain_result(
                 f"QQ表情运用增强 v{PLUGIN_VERSION}\n"
                 f"目录：{stats['total']} 条（普通 {stats['normal']}，超级 {stats['super']}，"
-                f"随机 {stats['random_super']}，接龙 {stats['chain_super']}）\n"
+                f"随机 {stats['random_super']}，接龙 {stats['chain_super']}，交互 {stats['interactive']}）\n"
                 f"已观察商城表情：{stats['market_face']} 条（仅理解/学习，不发送）\n"
                 f"内置来源版本：{source_revision}\n"
                 f"NapCat 路径：{configured}\n"
